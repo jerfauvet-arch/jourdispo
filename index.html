@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JourDispo — Trouvez une mission sur vos jours libres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F1EB;
+    --bg2: #EAE6DC;
+    --card: #FFFFFF;
+    --ink: #1A1612;
+    --ink2: #6B6560;
+    --ink3: #A09890;
+    --accent: #D4480A;
+    --accent-light: #FDE8DC;
+    --green: #2A6E4A;
+    --green-light: #D6EDDF;
+    --border: rgba(26,22,18,0.1);
+    --shadow: 0 2px 16px rgba(26,22,18,0.08);
+    --radius: 14px;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--bg);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: #E8875A; font-style: italic; }
+  .header-cta {
+    font-size: 13px; font-weight: 500;
+    background: var(--accent);
+    color: white;
+    border: none; border-radius: 8px;
+    padding: 7px 14px; cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .header-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 120%, rgba(212,72,10,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #E8875A;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 6vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero h1 em { color: #E8875A; font-style: italic; }
+  .hero-sub {
+    color: rgba(244,241,235,0.65);
+    font-size: 15px;
+    max-width: 420px; margin: 0 auto 2rem;
+  }
+
+  /* PANEL DE FILTRES */
+  .filter-panel {
+    background: var(--card);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 1.75rem 1.5rem 1.5rem;
+    box-shadow: 0 -4px 40px rgba(26,22,18,0.12);
+    position: relative; z-index: 10;
+    margin: 0 -0px;
+  }
+  .filter-section { margin-bottom: 1.5rem; }
+  .filter-section:last-child { margin-bottom: 0; }
+  .filter-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink3);
+    margin-bottom: 10px; display: block;
+  }
+
+  /* JOURS */
+  .days-row {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .day-chip {
+    padding: 7px 12px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--ink2);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--font-body);
+    white-space: nowrap;
+  }
+  .day-chip:hover { border-color: var(--ink3); color: var(--ink); }
+  .day-chip.occupied {
+    background: var(--bg2);
+    border-color: transparent;
+    color: var(--ink3);
+    text-decoration: line-through;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .day-chip.selected {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .day-chip.occupied-sel {
+    background: rgba(212,72,10,0.08);
+    border-color: rgba(212,72,10,0.3);
+    color: var(--accent);
+  }
+
+  /* RECHERCHE */
+  .search-row {
+    display: flex; gap: 8px;
+  }
+  .search-input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-input:focus { border-color: var(--ink); }
+  .search-input::placeholder { color: var(--ink3); }
+  .search-btn {
+    padding: 11px 20px;
+    background: var(--accent);
+    color: white;
+    border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; font-family: var(--font-body);
+    transition: opacity 0.15s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { opacity: 0.88; }
+  .search-btn:active { opacity: 0.75; }
+
+  /* FILTRES SECONDAIRES */
+  .secondary-filters {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;
+  }
+  .filter-select {
+    padding: 7px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px; font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer; outline: none;
+  }
+  .filter-select:focus { border-color: var(--ink); }
+
+  /* TOGGLE STRICT */
+  .toggle-row {
+    display: flex; align-items: center; gap: 10px; margin-top: 12px;
+  }
+  .toggle-switch {
+    position: relative; width: 38px; height: 22px; flex-shrink: 0;
+  }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-track {
+    position: absolute; inset: 0;
+    background: var(--border);
+    border-radius: 100px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle-thumb {
+    position: absolute;
+    width: 16px; height: 16px;
+    left: 3px; top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    pointer-events: none;
+  }
+  input:checked ~ .toggle-track { background: var(--green); }
+  input:checked ~ .toggle-thumb { transform: translateX(16px); }
+  .toggle-label { font-size: 13px; color: var(--ink2); }
+
+  /* MAIN */
+  main {
+    padding: 1.25rem 1.5rem 4rem;
+    max-width: 800px; margin: 0 auto;
+  }
+
+  /* RÉSULTATS HEADER */
+  .results-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-top: 0.25rem;
+  }
+  .results-count {
+    font-size: 13px; color: var(--ink3);
+  }
+  .results-count strong { color: var(--ink); font-weight: 500; }
+  .sort-btn-row { display: flex; gap: 6px; }
+  .sort-pill {
+    padding: 5px 12px; border-radius: 100px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-size: 12px; font-weight: 500;
+    color: var(--ink2); cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.15s;
+  }
+  .sort-pill.active {
+    background: var(--ink); border-color: var(--ink); color: var(--bg);
+  }
+
+  /* ANNONCE CARD */
+  .annonce-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid transparent;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+  .annonce-card:hover {
+    border-color: rgba(26,22,18,0.12);
+    box-shadow: var(--shadow);
+  }
+  .annonce-card.full-match {
+    border-left: 3px solid var(--green);
+  }
+  .match-badge {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 11px; font-weight: 500;
+    background: var(--green-light); color: var(--green);
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .annonce-top { margin-bottom: 8px; }
+  .annonce-title {
+    font-size: 15px; font-weight: 500; color: var(--ink);
+    margin-bottom: 2px; padding-right: 80px;
+  }
+  .annonce-meta {
+    font-size: 13px; color: var(--ink2);
+  }
+  .annonce-salary {
+    font-size: 14px; font-weight: 500; color: var(--ink);
+    margin-top: 2px;
+  }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .tag {
+    padding: 4px 10px; border-radius: 100px;
+    font-size: 12px; font-weight: 500; border: 1.5px solid;
+  }
+  .tag-day-match { background: var(--green-light); border-color: rgba(42,110,74,0.2); color: var(--green); }
+  .tag-day-partial { background: var(--accent-light); border-color: rgba(212,72,10,0.2); color: var(--accent); }
+  .tag-day-other { background: var(--bg2); border-color: transparent; color: var(--ink3); }
+  .tag-type { background: var(--bg); border-color: var(--border); color: var(--ink2); }
+  .tag-recurrence { background: #EEF0FB; border-color: rgba(80,90,200,0.2); color: #3040BB; }
+
+  /* EMPTY */
+  .empty {
+    text-align: center; padding: 3.5rem 1rem;
+    color: var(--ink3); font-size: 14px;
+  }
+  .empty-icon {
+    font-size: 36px; margin-bottom: 1rem;
+    display: block;
+  }
+  .empty h3 { font-size: 16px; font-weight: 500; color: var(--ink2); margin-bottom: 6px; }
+
+  /* MODAL DETAIL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,22,18,0.55);
+    align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border-radius: var(--radius) var(--radius) 0 0;
+    width: 100%; max-width: 600px;
+    padding: 1.5rem;
+    max-height: 85vh; overflow-y: auto;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-close {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .modal-close button {
+    background: var(--bg2); border: none; border-radius: 8px;
+    padding: 6px 14px; font-size: 13px; cursor: pointer; color: var(--ink2);
+    font-family: var(--font-body);
+  }
+  .modal-title { font-family: var(--font-display); font-size: 22px; line-height: 1.2; margin-bottom: 4px; }
+  .modal-company { font-size: 14px; color: var(--ink2); margin-bottom: 1rem; }
+  .modal-section { margin-bottom: 1rem; }
+  .modal-section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink3);
+    margin-bottom: 6px; display: block;
+  }
+  .modal-desc { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+  .apply-btn {
+    width: 100%; padding: 14px;
+    background: var(--accent); color: white;
+    border: none; border-radius: 10px;
+    font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: var(--font-body);
+    margin-top: 0.5rem;
+  }
+  .apply-btn:hover { opacity: 0.88; }
+
+  /* API STATUS */
+  .api-banner {
+    background: #EEF0FB;
+    border: 1.5px solid rgba(80,90,200,0.2);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12px; color: #3040BB;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .api-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #3040BB; flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+
+  .loading {
+    text-align: center; padding: 2rem;
+    color: var(--ink3); font-size: 14px;
+  }
+  .spinner {
+    width: 24px; height: 24px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto 0.75rem;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* LÉGENDE */
+  .legend {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    font-size: 12px; color: var(--ink3);
+    margin-bottom: 1rem; align-items: center;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .legend-dot.match { background: var(--green); }
+  .legend-dot.partial { background: var(--accent); }
+  .legend-dot.other { background: var(--ink3); opacity: 0.4; }
+
+  @media (min-width: 600px) {
+    .hero { padding: 4rem 2rem 3rem; }
+    .filter-panel { border-radius: var(--radius); margin: 0 1rem; padding: 2rem; }
+    main { padding: 2rem 2rem 4rem; }
+    .modal { border-radius: var(--radius); margin-bottom: 2rem; }
+    .modal-overlay { align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Jour<span>Dispo</span></div>
+  <button class="header-cta" onclick="document.querySelector('.filter-panel').scrollIntoView({behavior:'smooth'})">Chercher</button>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">Missions temporaires adaptées à votre emploi du temps</p>
+  <h1>Trouvez une mission sur <em>vos jours libres</em></h1>
+  <p class="hero-sub">Vous travaillez déjà certains jours ? Filtrez uniquement les annonces compatibles avec votre semaine.</p>
+</section>
+
+<div style="background: var(--card); position: relative; z-index: 10;">
+  <div class="filter-panel" style="max-width: 800px; margin: 0 auto;">
+
+    <div class="filter-section">
+      <span class="filter-label">Je travaille déjà le… (jours occupés)</span>
+      <div class="days-row" id="occupied-row"></div>
+    </div>
+
+    <div class="filter-section">
+      <span class="filter-label">Je suis disponible le… (jours cherchés)</span>
+      <div class="days-row" id="available-row"></div>
+    </div>
+
+    <div class="filter-section">
+      <div class="search-row">
+        <input class="search-input" type="text" id="keyword" placeholder="Métier, ville, compétence…" />
+        <button class="search-btn" onclick="doSearch()">Rechercher</button>
+      </div>
+      <div class="secondary-filters">
+        <select class="filter-select" id="f-sector">
+          <option value="">Tous secteurs</option>
+          <option>Logistique</option><option>Restauration</option>
+          <option>Commerce</option><option>Industrie</option><option>Services</option>
+        </select>
+        <select class="filter-select" id="f-type">
+          <option value="">Tous types</option>
+          <option>Intérim</option><option>Extra</option><option>CDD</option>
+        </select>
+        <select class="filter-select" id="f-recurrence">
+          <option value="">Ponctuel & récurrent</option>
+          <option value="ponctuel">Ponctuel (une fois)</option>
+          <option value="récurrent">Récurrent (chaque semaine)</option>
+        </select>
+      </div>
+      <div class="toggle-row">
+        <label class="toggle-switch">
+          <input type="checkbox" id="strict" checked>
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </label>
+        <span class="toggle-label">Afficher uniquement les missions 100% compatibles avec mes jours</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<main>
+  <div id="api-banner" class="api-banner" style="display:none;">
+    <div class="api-dot"></div>
+    <span>Mode simulation — <strong>Connectez l'API France Travail</strong> pour accéder aux vraies annonces. <a href="#" style="color:inherit;text-decoration:underline;" onclick="showApiInfo()">Comment faire ?</a></span>
+  </div>
+
+  <div class="results-meta" id="results-meta" style="display:none;">
+    <span class="results-count" id="results-count"></span>
+    <div class="sort-btn-row">
+      <button class="sort-pill active" data-sort="recent" onclick="setSort('recent',this)">Récentes</button>
+      <button class="sort-pill" data-sort="salary-desc" onclick="setSort('salary-desc',this)">Salaire ↓</button>
+      <button class="sort-pill" data-sort="match" onclick="setSort('match',this)">Compatibilité</button>
+    </div>
+  </div>
+
+  <div class="legend" id="legend" style="display:none;">
+    <div class="legend-item"><div class="legend-dot match"></div> Votre jour dispo</div>
+    <div class="legend-item"><div class="legend-dot partial"></div> Jour partiel</div>
+    <div class="legend-item"><div class="legend-dot other"></div> Autre jour</div>
+  </div>
+
+  <div id="results"></div>
+</main>
+
+<!-- Modal détail -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+const DAYS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+
+// ── Données de simulation (réalistes, basées sur structure API France Travail) ──
+const FAKE_ANNONCES = [
+  { id:'1', title:'Agent de quai', company:'TransLog Express', sector:'Logistique', type:'Intérim', city:'Paris (75)', salary:12.50, days:['Lundi','Mardi','Mercredi'], recurrence:'récurrent', desc:'Chargement et déchargement de camions. Manutention de colis. Expérience en logistique appréciée mais non obligatoire. Formation interne assurée.', datePosted: new Date(Date.now()-86400000*1) },
+  { id:'2', title:'Serveur / Serveuse', company:'Brasserie Le Dôme', sector:'Restauration', type:'Extra', city:'Paris (75)', salary:11.88, days:['Jeudi','Vendredi','Samedi'], recurrence:'récurrent', desc:'Service en salle pour une brasserie parisienne renommée. Profil dynamique et souriant. Expérience exigée. Pourboires reversés.', datePosted: new Date(Date.now()-86400000*2) },
+  { id:'3', title:'Préparateur de commandes', company:'StockRapide', sector:'Logistique', type:'Intérim', city:'Lyon (69)', salary:12.00, days:['Mardi','Jeudi'], recurrence:'ponctuel', desc:'Mission ponctuelle de 3 jours pour renfort inventaire. CACES R489 apprécié. Mission du 15 au 17 du mois.', datePosted: new Date(Date.now()-86400000*0) },
+  { id:'4', title:'Hôte / Hôtesse de caisse', company:'Supermarché Étoile', sector:'Commerce', type:'CDD', city:'Paris (75)', salary:11.88, days:['Mercredi','Samedi','Dimanche'], recurrence:'récurrent', desc:'Encaissement clients, gestion des retours, fidélisation. Poste en CDD 3 mois avec possibilité de renouvellement.', datePosted: new Date(Date.now()-86400000*3) },
+  { id:'5', title:'Opérateur de production', company:'Usine Métal+', sector:'Industrie', type:'Intérim', city:'Marseille (13)', salary:13.20, days:['Lundi','Mercredi','Vendredi'], recurrence:'récurrent', desc:'Ligne de production métallurgique. Travail posté matin/après-midi. EPI fournis. Bonne résistance physique requise.', datePosted: new Date(Date.now()-86400000*5) },
+  { id:'6', title:'Livreur / Livreuse à vélo', company:'QuickDrop', sector:'Logistique', type:'Extra', city:'Bordeaux (33)', salary:12.00, days:['Samedi','Dimanche'], recurrence:'ponctuel', desc:'Livraisons de colis légers à vélo électrique. Secteur centre-ville. Vélo fourni. Idéal pour complément de revenu le week-end.', datePosted: new Date(Date.now()-86400000*0) },
+  { id:'7', title:'Agent d\'accueil événementiel', company:'Centre Expo Paris', sector:'Services', type:'Extra', city:'Paris (75)', salary:12.00, days:['Jeudi','Vendredi'], recurrence:'ponctuel', desc:'Accueil et orientation des visiteurs pour un salon professionnel. Présentation soignée, anglais courant apprécié. Mission 2 jours.', datePosted: new Date(Date.now()-86400000*1) },
+  { id:'8', title:'Cuisinier / Cuisinière', company:'Restaurant Le Bouchon', sector:'Restauration', type:'Extra', city:'Lyon (69)', salary:13.50, days:['Vendredi','Samedi','Dimanche'], recurrence:'récurrent', desc:'Renfort cuisine chaque week-end. Poste chaud, envoi entrées et plats. CAP Cuisine requis. Ambiance familiale, équipe soudée.', datePosted: new Date(Date.now()-86400000*4) },
+  { id:'9', title:'Manutentionnaire', company:'LogiSud', sector:'Logistique', type:'Intérim', city:'Marseille (13)', salary:11.88, days:['Lundi','Mardi','Jeudi'], recurrence:'récurrent', desc:'Manutention diverse en entrepôt réfrigéré. Tenue chaude obligatoire (fournie). Mission longue durée pour profil sérieux.', datePosted: new Date(Date.now()-86400000*2) },
+  { id:'10', title:'Vendeur / Vendeuse textile', company:'Mode & Co', sector:'Commerce', type:'CDD', city:'Bordeaux (33)', salary:12.20, days:['Mercredi','Jeudi','Samedi'], recurrence:'récurrent', desc:'Conseil client, mise en rayon, gestion des retours. Goût pour la mode requis. CDD 2 mois couvrant la période estivale.', datePosted: new Date(Date.now()-86400000*6) },
+  { id:'11', title:'Aide cuisine / Plongeur', company:'Hôtel Mercure', sector:'Restauration', type:'Extra', city:'Paris (75)', salary:11.88, days:['Lundi','Mercredi','Vendredi'], recurrence:'récurrent', desc:'Plonge et aide en cuisine pour hôtel 4 étoiles. Rythme soutenu. Horaires décalés (6h-14h ou 14h-22h). Repas fournis.', datePosted: new Date(Date.now()-86400000*0) },
+  { id:'12', title:'Animateur / Animatrice stand', company:'Promo Events', sector:'Commerce', type:'Extra', city:'Paris (75)', salary:13.00, days:['Samedi'], recurrence:'ponctuel', desc:'Animation stand de dégustation en grande surface. Script fourni, formation rapide. Idéal pour les personnes à l\'aise avec le public. Mission chaque samedi de juin.', datePosted: new Date(Date.now()-86400000*1) },
+];
+
+let occupiedDays = new Set();
+let selectedDays = new Set();
+let currentSort = 'recent';
+let hasSearched = false;
+
+// Rendu boutons jours
+function renderDays() {
+  const oRow = document.getElementById('occupied-row');
+  const aRow = document.getElementById('available-row');
+  oRow.innerHTML = ''; aRow.innerHTML = '';
+
+  DAYS.forEach(d => {
+    // Bouton occupé
+    const oBtn = document.createElement('button');
+    oBtn.className = 'day-chip' + (occupiedDays.has(d) ? ' occupied-sel' : '');
+    oBtn.textContent = d;
+    oBtn.onclick = () => {
+      occupiedDays.has(d) ? occupiedDays.delete(d) : occupiedDays.add(d);
+      if (occupiedDays.has(d)) selectedDays.delete(d);
+      renderDays();
+      if (hasSearched) renderResults();
+    };
+    oRow.appendChild(oBtn);
+
+    // Bouton disponible
+    const aBtn = document.createElement('button');
+    if (occupiedDays.has(d)) {
+      aBtn.className = 'day-chip occupied';
+      aBtn.textContent = d;
+    } else {
+      aBtn.className = 'day-chip' + (selectedDays.has(d) ? ' selected' : '');
+      aBtn.textContent = d;
+      aBtn.onclick = () => {
+        selectedDays.has(d) ? selectedDays.delete(d) : selectedDays.add(d);
+        renderDays();
+        if (hasSearched) renderResults();
+      };
+    }
+    aRow.appendChild(aBtn);
+  });
+}
+
+function doSearch() {
+  hasSearched = true;
+  document.getElementById('api-banner').style.display = 'flex';
+  renderResults();
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setSort(s, el) {
+  currentSort = s;
+  document.querySelectorAll('.sort-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderResults();
+}
+
+function matchScore(a) {
+  if (selectedDays.size === 0) return 1;
+  const matched = a.days.filter(d => selectedDays.has(d)).length;
+  return matched / a.days.length;
+}
+
+function renderResults() {
+  const keyword = document.getElementById('keyword').value.toLowerCase().trim();
+  const sector = document.getElementById('f-sector').value;
+  const type = document.getElementById('f-type').value;
+  const recurrence = document.getElementById('f-recurrence').value;
+  const strict = document.getElementById('strict').checked;
+
+  let results = FAKE_ANNONCES.filter(a => {
+    if (keyword && !a.title.toLowerCase().includes(keyword) && !a.company.toLowerCase().includes(keyword) && !a.city.toLowerCase().includes(keyword)) return false;
+    if (sector && a.sector !== sector) return false;
+    if (type && a.type !== type) return false;
+    if (recurrence && a.recurrence !== recurrence) return false;
+
+    if (selectedDays.size === 0) return true;
+    const score = matchScore(a);
+    if (strict) return score === 1;
+    return score > 0;
+  });
+
+  // Tri
+  if (currentSort === 'salary-desc') results.sort((a,b) => b.salary - a.salary);
+  else if (currentSort === 'match') results.sort((a,b) => matchScore(b) - matchScore(a));
+  else results.sort((a,b) => b.datePosted - a.datePosted);
+
+  // Méta
+  const meta = document.getElementById('results-meta');
+  const legend = document.getElementById('legend');
+  meta.style.display = 'flex';
+  legend.style.display = selectedDays.size > 0 ? 'flex' : 'none';
+
+  const countEl = document.getElementById('results-count');
+  countEl.innerHTML = `<strong>${results.length}</strong> annonce${results.length > 1 ? 's' : ''} trouvée${results.length > 1 ? 's' : ''}`;
+
+  const el = document.getElementById('results');
+  if (results.length === 0) {
+    el.innerHTML = `<div class="empty">
+      <span class="empty-icon">📭</span>
+      <h3>Aucune annonce trouvée</h3>
+      <p>Essayez de désactiver le mode strict ou de modifier vos critères.</p>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = results.map(a => {
+    const score = matchScore(a);
+    const isFull = score === 1 && selectedDays.size > 0;
+    const pct = Math.round(score * 100);
+    const badgeHtml = isFull ? '<span class="match-badge">✓ Compatible</span>' : (selectedDays.size > 0 && score > 0 ? `<span class="match-badge" style="background:var(--accent-light);color:var(--accent);">${pct}% compatible</span>` : '');
+
+    const dayTags = a.days.map(d => {
+      if (selectedDays.has(d)) return `<span class="tag tag-day-match">${d}</span>`;
+      if (selectedDays.size > 0) return `<span class="tag tag-day-other">${d}</span>`;
+      return `<span class="tag tag-day-partial">${d}</span>`;
+    }).join('');
+
+    const recTag = `<span class="tag tag-recurrence">${a.recurrence === 'ponctuel' ? '⚡ Ponctuel' : '🔁 Récurrent'}</span>`;
+
+    const daysAgo = Math.round((Date.now() - a.datePosted) / 86400000);
+    const dateStr = daysAgo === 0 ? "Aujourd'hui" : daysAgo === 1 ? "Hier" : `Il y a ${daysAgo}j`;
+
+    return `<div class="annonce-card${isFull ? ' full-match' : ''}" onclick="openModal('${a.id}')">
+      ${badgeHtml}
+      <div class="annonce-top">
+        <div class="annonce-title">${a.title}</div>
+        <div class="annonce-meta">${a.company} · ${a.city} · <span style="color:var(--ink3)">${dateStr}</span></div>
+        <div class="annonce-salary">${a.salary.toFixed(2).replace('.',',')} €/h · ${a.type}</div>
+      </div>
+      <div class="tags">${dayTags}${recTag}</div>
+    </div>`;
+  }).join('');
+}
+
+function openModal(id) {
+  const a = FAKE_ANNONCES.find(x => x.id === id);
+  if (!a) return;
+  const dayTags = a.days.map(d => {
+    const cls = selectedDays.has(d) ? 'tag-day-match' : 'tag-day-partial';
+    return `<span class="tag ${cls}">${d}</span>`;
+  }).join(' ');
+
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-close">
+      <div style="font-size:12px;color:var(--ink3);">${a.type} · ${a.sector}</div>
+      <button onclick="closeModal()">✕ Fermer</button>
+    </div>
+    <div class="modal-title">${a.title}</div>
+    <div class="modal-company">${a.company} · ${a.city}</div>
+    <div class="modal-section">
+      <span class="modal-section-label">Jours demandés</span>
+      <div class="tags">${dayTags} <span class="tag tag-recurrence">${a.recurrence === 'ponctuel' ? '⚡ Ponctuel' : '🔁 Récurrent'}</span></div>
+    </div>
+    <div class="modal-section">
+      <span class="modal-section-label">Rémunération</span>
+      <div style="font-size:18px;font-weight:500;">${a.salary.toFixed(2).replace('.',',')} €/h</div>
+    </div>
+    <div class="modal-section">
+      <span class="modal-section-label">Description du poste</span>
+      <div class="modal-desc">${a.desc}</div>
+    </div>
+    <button class="apply-btn">Postuler à cette offre →</button>
+    <p style="font-size:11px;color:var(--ink3);text-align:center;margin-top:8px;">Via France Travail — vous serez redirigé</p>
+  `;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showApiInfo() {
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-close">
+      <div style="font-size:13px;font-weight:500;">Connexion API France Travail</div>
+      <button onclick="closeModal()">✕ Fermer</button>
+    </div>
+    <div class="modal-section">
+      <span class="modal-section-label">Étapes pour activer les vraies annonces</span>
+      <ol style="font-size:14px;color:var(--ink2);line-height:1.9;padding-left:1.25rem;">
+        <li>Créez un compte sur <strong>francetravail.io</strong></li>
+        <li>Créez une application et obtenez vos clés <strong>client_id</strong> et <strong>client_secret</strong></li>
+        <li>Activez le scope <strong>o2dsoffre</strong> dans votre application</li>
+        <li>Remplacez la fonction <code style="font-size:12px;background:var(--bg2);padding:2px 6px;border-radius:4px;">fetchAnnonces()</code> dans le code par l'appel OAuth2 + endpoint <code style="font-size:12px;background:var(--bg2);padding:2px 6px;border-radius:4px;">/offres/search</code></li>
+      </ol>
+      <p style="font-size:13px;color:var(--ink3);margin-top:1rem;">Le filtre par jour n'existe pas nativement dans l'API — JourDispo applique ce filtre côté client sur les résultats reçus, ce qui est la valeur ajoutée du service.</p>
+    </div>
+    <button class="apply-btn" onclick="window.open('https://francetravail.io','_blank')">Aller sur francetravail.io →</button>
+  `;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+// Init
+renderDays();
+</script>
+</body>
+</html>
