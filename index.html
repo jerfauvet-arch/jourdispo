@@ -1,8 +1,3 @@
-netlify/
-  functions/
-    search-offres.js   ← fonction serverless
-.env                   ← vos clés (ne jamais commit ce fichier !)
-.gitignore             ← doit contenir .env
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -40,7 +35,6 @@ netlify/
     line-height: 1.6;
   }
 
-  /* HEADER */
   header {
     background: var(--ink);
     color: var(--bg);
@@ -66,7 +60,6 @@ netlify/
   }
   .header-cta:hover { opacity: 0.85; }
 
-  /* HERO */
   .hero {
     background: var(--ink);
     color: var(--bg);
@@ -100,14 +93,12 @@ netlify/
     max-width: 420px; margin: 0 auto 2rem;
   }
 
-  /* PANEL DE FILTRES */
   .filter-panel {
     background: var(--card);
     border-radius: var(--radius) var(--radius) 0 0;
     padding: 1.75rem 1.5rem 1.5rem;
     box-shadow: 0 -4px 40px rgba(26,22,18,0.12);
     position: relative; z-index: 10;
-    margin: 0 -0px;
   }
   .filter-section { margin-bottom: 1.5rem; }
   .filter-section:last-child { margin-bottom: 0; }
@@ -117,10 +108,7 @@ netlify/
     margin-bottom: 10px; display: block;
   }
 
-  /* JOURS */
-  .days-row {
-    display: flex; gap: 6px; flex-wrap: wrap;
-  }
+  .days-row { display: flex; gap: 6px; flex-wrap: wrap; }
   .day-chip {
     padding: 7px 12px;
     border-radius: 100px;
@@ -142,21 +130,14 @@ netlify/
     cursor: not-allowed;
     pointer-events: none;
   }
-  .day-chip.selected {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg);
-  }
+  .day-chip.selected { background: var(--ink); border-color: var(--ink); color: var(--bg); }
   .day-chip.occupied-sel {
     background: rgba(212,72,10,0.08);
     border-color: rgba(212,72,10,0.3);
     color: var(--accent);
   }
 
-  /* RECHERCHE */
-  .search-row {
-    display: flex; gap: 8px;
-  }
+  .search-row { display: flex; gap: 8px; }
   .search-input {
     flex: 1;
     padding: 11px 14px;
@@ -183,11 +164,9 @@ netlify/
   }
   .search-btn:hover { opacity: 0.88; }
   .search-btn:active { opacity: 0.75; }
+  .search-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  /* FILTRES SECONDAIRES */
-  .secondary-filters {
-    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;
-  }
+  .secondary-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .filter-select {
     padding: 7px 12px;
     border: 1.5px solid var(--border);
@@ -199,13 +178,8 @@ netlify/
   }
   .filter-select:focus { border-color: var(--ink); }
 
-  /* TOGGLE STRICT */
-  .toggle-row {
-    display: flex; align-items: center; gap: 10px; margin-top: 12px;
-  }
-  .toggle-switch {
-    position: relative; width: 38px; height: 22px; flex-shrink: 0;
-  }
+  .toggle-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .toggle-switch { position: relative; width: 38px; height: 22px; flex-shrink: 0; }
   .toggle-switch input { opacity: 0; width: 0; height: 0; }
   .toggle-track {
     position: absolute; inset: 0;
@@ -226,21 +200,13 @@ netlify/
   input:checked ~ .toggle-thumb { transform: translateX(16px); }
   .toggle-label { font-size: 13px; color: var(--ink2); }
 
-  /* MAIN */
-  main {
-    padding: 1.25rem 1.5rem 4rem;
-    max-width: 800px; margin: 0 auto;
-  }
+  main { padding: 1.25rem 1.5rem 4rem; max-width: 800px; margin: 0 auto; }
 
-  /* RÉSULTATS HEADER */
   .results-meta {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 1rem;
-    padding-top: 0.25rem;
+    margin-bottom: 1rem; padding-top: 0.25rem;
   }
-  .results-count {
-    font-size: 13px; color: var(--ink3);
-  }
+  .results-count { font-size: 13px; color: var(--ink3); }
   .results-count strong { color: var(--ink); font-weight: 500; }
   .sort-btn-row { display: flex; gap: 6px; }
   .sort-pill {
@@ -252,11 +218,8 @@ netlify/
     font-family: var(--font-body);
     transition: all 0.15s;
   }
-  .sort-pill.active {
-    background: var(--ink); border-color: var(--ink); color: var(--bg);
-  }
+  .sort-pill.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-  /* ANNONCE CARD */
   .annonce-card {
     background: var(--card);
     border-radius: var(--radius);
@@ -267,31 +230,17 @@ netlify/
     transition: border-color 0.15s, box-shadow 0.15s;
     position: relative;
   }
-  .annonce-card:hover {
-    border-color: rgba(26,22,18,0.12);
-    box-shadow: var(--shadow);
-  }
-  .annonce-card.full-match {
-    border-left: 3px solid var(--green);
-  }
+  .annonce-card:hover { border-color: rgba(26,22,18,0.12); box-shadow: var(--shadow); }
+  .annonce-card.full-match { border-left: 3px solid var(--green); }
   .match-badge {
     position: absolute; top: 12px; right: 12px;
     font-size: 11px; font-weight: 500;
     background: var(--green-light); color: var(--green);
     padding: 3px 10px; border-radius: 100px;
   }
-  .annonce-top { margin-bottom: 8px; }
-  .annonce-title {
-    font-size: 15px; font-weight: 500; color: var(--ink);
-    margin-bottom: 2px; padding-right: 80px;
-  }
-  .annonce-meta {
-    font-size: 13px; color: var(--ink2);
-  }
-  .annonce-salary {
-    font-size: 14px; font-weight: 500; color: var(--ink);
-    margin-top: 2px;
-  }
+  .annonce-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 2px; padding-right: 80px; }
+  .annonce-meta { font-size: 13px; color: var(--ink2); }
+  .annonce-salary { font-size: 14px; font-weight: 500; color: var(--ink); margin-top: 2px; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
   .tag {
     padding: 4px 10px; border-radius: 100px;
@@ -301,20 +250,12 @@ netlify/
   .tag-day-partial { background: var(--accent-light); border-color: rgba(212,72,10,0.2); color: var(--accent); }
   .tag-day-other { background: var(--bg2); border-color: transparent; color: var(--ink3); }
   .tag-type { background: var(--bg); border-color: var(--border); color: var(--ink2); }
-  .tag-recurrence { background: #EEF0FB; border-color: rgba(80,90,200,0.2); color: #3040BB; }
+  .tag-contract { background: #EEF0FB; border-color: rgba(80,90,200,0.2); color: #3040BB; }
 
-  /* EMPTY */
-  .empty {
-    text-align: center; padding: 3.5rem 1rem;
-    color: var(--ink3); font-size: 14px;
-  }
-  .empty-icon {
-    font-size: 36px; margin-bottom: 1rem;
-    display: block;
-  }
+  .empty { text-align: center; padding: 3.5rem 1rem; color: var(--ink3); font-size: 14px; }
+  .empty-icon { font-size: 36px; margin-bottom: 1rem; display: block; }
   .empty h3 { font-size: 16px; font-weight: 500; color: var(--ink2); margin-bottom: 6px; }
 
-  /* MODAL DETAIL */
   .modal-overlay {
     display: none;
     position: fixed; inset: 0; z-index: 200;
@@ -334,10 +275,7 @@ netlify/
     from { transform: translateY(40px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
   }
-  .modal-close {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 1.25rem;
-  }
+  .modal-close { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
   .modal-close button {
     background: var(--bg2); border: none; border-radius: 8px;
     padding: 6px 14px; font-size: 13px; cursor: pointer; color: var(--ink2);
@@ -362,29 +300,40 @@ netlify/
   }
   .apply-btn:hover { opacity: 0.88; }
 
-  /* API STATUS */
+  /* Bannière statut API */
   .api-banner {
-    background: #EEF0FB;
-    border: 1.5px solid rgba(80,90,200,0.2);
     border-radius: 10px;
     padding: 10px 14px;
-    font-size: 12px; color: #3040BB;
+    font-size: 12px;
     margin-bottom: 1rem;
     display: flex; align-items: center; gap: 8px;
   }
+  .api-banner.live {
+    background: var(--green-light);
+    border: 1.5px solid rgba(42,110,74,0.2);
+    color: var(--green);
+  }
+  .api-banner.simulation {
+    background: #EEF0FB;
+    border: 1.5px solid rgba(80,90,200,0.2);
+    color: #3040BB;
+  }
+  .api-banner.error {
+    background: var(--accent-light);
+    border: 1.5px solid rgba(212,72,10,0.2);
+    color: var(--accent);
+  }
   .api-dot {
     width: 8px; height: 8px; border-radius: 50%;
-    background: #3040BB; flex-shrink: 0;
+    flex-shrink: 0;
     animation: pulse 2s infinite;
   }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
-  }
+  .api-dot.green { background: var(--green); }
+  .api-dot.blue { background: #3040BB; }
+  .api-dot.red { background: var(--accent); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-  .loading {
-    text-align: center; padding: 2rem;
-    color: var(--ink3); font-size: 14px;
-  }
+  .loading { text-align: center; padding: 2rem; color: var(--ink3); font-size: 14px; }
   .spinner {
     width: 24px; height: 24px;
     border: 2px solid var(--border);
@@ -395,16 +344,13 @@ netlify/
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* LÉGENDE */
   .legend {
     display: flex; gap: 12px; flex-wrap: wrap;
     font-size: 12px; color: var(--ink3);
     margin-bottom: 1rem; align-items: center;
   }
   .legend-item { display: flex; align-items: center; gap: 5px; }
-  .legend-dot {
-    width: 10px; height: 10px; border-radius: 50%;
-  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
   .legend-dot.match { background: var(--green); }
   .legend-dot.partial { background: var(--accent); }
   .legend-dot.other { background: var(--ink3); opacity: 0.4; }
@@ -446,23 +392,22 @@ netlify/
 
     <div class="filter-section">
       <div class="search-row">
-        <input class="search-input" type="text" id="keyword" placeholder="Métier, ville, compétence…" />
-        <button class="search-btn" onclick="doSearch()">Rechercher</button>
+        <input class="search-input" type="text" id="keyword" placeholder="Métier, compétence…" />
+        <input class="search-input" type="text" id="location" placeholder="Code commune (ex: 75056)" style="max-width:200px;" />
+        <button class="search-btn" id="search-btn" onclick="doSearch()">Rechercher</button>
       </div>
       <div class="secondary-filters">
-        <select class="filter-select" id="f-sector">
-          <option value="">Tous secteurs</option>
-          <option>Logistique</option><option>Restauration</option>
-          <option>Commerce</option><option>Industrie</option><option>Services</option>
-        </select>
         <select class="filter-select" id="f-type">
-          <option value="">Tous types</option>
-          <option>Intérim</option><option>Extra</option><option>CDD</option>
+          <option value="">Tous types de contrat</option>
+          <option value="CDI">CDI</option>
+          <option value="CDD">CDD</option>
+          <option value="MIS">Intérim</option>
+          <option value="SAI">Saisonnier</option>
         </select>
-        <select class="filter-select" id="f-recurrence">
-          <option value="">Ponctuel & récurrent</option>
-          <option value="ponctuel">Ponctuel (une fois)</option>
-          <option value="récurrent">Récurrent (chaque semaine)</option>
+        <select class="filter-select" id="f-experience">
+          <option value="">Toute expérience</option>
+          <option value="1">Débutant accepté</option>
+          <option value="2">Expérience exigée</option>
         </select>
       </div>
       <div class="toggle-row">
@@ -479,30 +424,24 @@ netlify/
 </div>
 
 <main>
-  <div id="api-banner" class="api-banner" style="display:none;">
-    <div class="api-dot"></div>
-    <span>Mode simulation — <strong>Connectez l'API France Travail</strong> pour accéder aux vraies annonces. <a href="#" style="color:inherit;text-decoration:underline;" onclick="showApiInfo()">Comment faire ?</a></span>
-  </div>
+  <div id="api-banner" style="display:none;"></div>
 
   <div class="results-meta" id="results-meta" style="display:none;">
     <span class="results-count" id="results-count"></span>
     <div class="sort-btn-row">
       <button class="sort-pill active" data-sort="recent" onclick="setSort('recent',this)">Récentes</button>
-      <button class="sort-pill" data-sort="salary-desc" onclick="setSort('salary-desc',this)">Salaire ↓</button>
       <button class="sort-pill" data-sort="match" onclick="setSort('match',this)">Compatibilité</button>
     </div>
   </div>
 
   <div class="legend" id="legend" style="display:none;">
     <div class="legend-item"><div class="legend-dot match"></div> Votre jour dispo</div>
-    <div class="legend-item"><div class="legend-dot partial"></div> Jour partiel</div>
-    <div class="legend-item"><div class="legend-dot other"></div> Autre jour</div>
+    <div class="legend-item"><div class="legend-dot partial"></div> Autre jour</div>
   </div>
 
   <div id="results"></div>
 </main>
 
-<!-- Modal détail -->
 <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal" id="modal-content"></div>
 </div>
@@ -510,35 +449,26 @@ netlify/
 <script>
 const DAYS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 
-// ── Données de simulation (réalistes, basées sur structure API France Travail) ──
-const FAKE_ANNONCES = [
-  { id:'1', title:'Agent de quai', company:'TransLog Express', sector:'Logistique', type:'Intérim', city:'Paris (75)', salary:12.50, days:['Lundi','Mardi','Mercredi'], recurrence:'récurrent', desc:'Chargement et déchargement de camions. Manutention de colis. Expérience en logistique appréciée mais non obligatoire. Formation interne assurée.', datePosted: new Date(Date.now()-86400000*1) },
-  { id:'2', title:'Serveur / Serveuse', company:'Brasserie Le Dôme', sector:'Restauration', type:'Extra', city:'Paris (75)', salary:11.88, days:['Jeudi','Vendredi','Samedi'], recurrence:'récurrent', desc:'Service en salle pour une brasserie parisienne renommée. Profil dynamique et souriant. Expérience exigée. Pourboires reversés.', datePosted: new Date(Date.now()-86400000*2) },
-  { id:'3', title:'Préparateur de commandes', company:'StockRapide', sector:'Logistique', type:'Intérim', city:'Lyon (69)', salary:12.00, days:['Mardi','Jeudi'], recurrence:'ponctuel', desc:'Mission ponctuelle de 3 jours pour renfort inventaire. CACES R489 apprécié. Mission du 15 au 17 du mois.', datePosted: new Date(Date.now()-86400000*0) },
-  { id:'4', title:'Hôte / Hôtesse de caisse', company:'Supermarché Étoile', sector:'Commerce', type:'CDD', city:'Paris (75)', salary:11.88, days:['Mercredi','Samedi','Dimanche'], recurrence:'récurrent', desc:'Encaissement clients, gestion des retours, fidélisation. Poste en CDD 3 mois avec possibilité de renouvellement.', datePosted: new Date(Date.now()-86400000*3) },
-  { id:'5', title:'Opérateur de production', company:'Usine Métal+', sector:'Industrie', type:'Intérim', city:'Marseille (13)', salary:13.20, days:['Lundi','Mercredi','Vendredi'], recurrence:'récurrent', desc:'Ligne de production métallurgique. Travail posté matin/après-midi. EPI fournis. Bonne résistance physique requise.', datePosted: new Date(Date.now()-86400000*5) },
-  { id:'6', title:'Livreur / Livreuse à vélo', company:'QuickDrop', sector:'Logistique', type:'Extra', city:'Bordeaux (33)', salary:12.00, days:['Samedi','Dimanche'], recurrence:'ponctuel', desc:'Livraisons de colis légers à vélo électrique. Secteur centre-ville. Vélo fourni. Idéal pour complément de revenu le week-end.', datePosted: new Date(Date.now()-86400000*0) },
-  { id:'7', title:'Agent d\'accueil événementiel', company:'Centre Expo Paris', sector:'Services', type:'Extra', city:'Paris (75)', salary:12.00, days:['Jeudi','Vendredi'], recurrence:'ponctuel', desc:'Accueil et orientation des visiteurs pour un salon professionnel. Présentation soignée, anglais courant apprécié. Mission 2 jours.', datePosted: new Date(Date.now()-86400000*1) },
-  { id:'8', title:'Cuisinier / Cuisinière', company:'Restaurant Le Bouchon', sector:'Restauration', type:'Extra', city:'Lyon (69)', salary:13.50, days:['Vendredi','Samedi','Dimanche'], recurrence:'récurrent', desc:'Renfort cuisine chaque week-end. Poste chaud, envoi entrées et plats. CAP Cuisine requis. Ambiance familiale, équipe soudée.', datePosted: new Date(Date.now()-86400000*4) },
-  { id:'9', title:'Manutentionnaire', company:'LogiSud', sector:'Logistique', type:'Intérim', city:'Marseille (13)', salary:11.88, days:['Lundi','Mardi','Jeudi'], recurrence:'récurrent', desc:'Manutention diverse en entrepôt réfrigéré. Tenue chaude obligatoire (fournie). Mission longue durée pour profil sérieux.', datePosted: new Date(Date.now()-86400000*2) },
-  { id:'10', title:'Vendeur / Vendeuse textile', company:'Mode & Co', sector:'Commerce', type:'CDD', city:'Bordeaux (33)', salary:12.20, days:['Mercredi','Jeudi','Samedi'], recurrence:'récurrent', desc:'Conseil client, mise en rayon, gestion des retours. Goût pour la mode requis. CDD 2 mois couvrant la période estivale.', datePosted: new Date(Date.now()-86400000*6) },
-  { id:'11', title:'Aide cuisine / Plongeur', company:'Hôtel Mercure', sector:'Restauration', type:'Extra', city:'Paris (75)', salary:11.88, days:['Lundi','Mercredi','Vendredi'], recurrence:'récurrent', desc:'Plonge et aide en cuisine pour hôtel 4 étoiles. Rythme soutenu. Horaires décalés (6h-14h ou 14h-22h). Repas fournis.', datePosted: new Date(Date.now()-86400000*0) },
-  { id:'12', title:'Animateur / Animatrice stand', company:'Promo Events', sector:'Commerce', type:'Extra', city:'Paris (75)', salary:13.00, days:['Samedi'], recurrence:'ponctuel', desc:'Animation stand de dégustation en grande surface. Script fourni, formation rapide. Idéal pour les personnes à l\'aise avec le public. Mission chaque samedi de juin.', datePosted: new Date(Date.now()-86400000*1) },
-];
+// Mapping jours France Travail API
+const FT_DAYS = {
+  '1': 'Lundi', '2': 'Mardi', '3': 'Mercredi',
+  '4': 'Jeudi', '5': 'Vendredi', '6': 'Samedi', '7': 'Dimanche'
+};
 
 let occupiedDays = new Set();
 let selectedDays = new Set();
 let currentSort = 'recent';
+let allAnnonces = [];
 let hasSearched = false;
+let usingRealAPI = false;
 
-// Rendu boutons jours
+// ── Rendu boutons jours ──
 function renderDays() {
   const oRow = document.getElementById('occupied-row');
   const aRow = document.getElementById('available-row');
   oRow.innerHTML = ''; aRow.innerHTML = '';
 
   DAYS.forEach(d => {
-    // Bouton occupé
     const oBtn = document.createElement('button');
     oBtn.className = 'day-chip' + (occupiedDays.has(d) ? ' occupied-sel' : '');
     oBtn.textContent = d;
@@ -546,11 +476,10 @@ function renderDays() {
       occupiedDays.has(d) ? occupiedDays.delete(d) : occupiedDays.add(d);
       if (occupiedDays.has(d)) selectedDays.delete(d);
       renderDays();
-      if (hasSearched) renderResults();
+      if (hasSearched) applyFilters();
     };
     oRow.appendChild(oBtn);
 
-    // Bouton disponible
     const aBtn = document.createElement('button');
     if (occupiedDays.has(d)) {
       aBtn.className = 'day-chip occupied';
@@ -561,65 +490,147 @@ function renderDays() {
       aBtn.onclick = () => {
         selectedDays.has(d) ? selectedDays.delete(d) : selectedDays.add(d);
         renderDays();
-        if (hasSearched) renderResults();
+        if (hasSearched) applyFilters();
       };
     }
     aRow.appendChild(aBtn);
   });
 }
 
-function doSearch() {
-  hasSearched = true;
-  document.getElementById('api-banner').style.display = 'flex';
-  renderResults();
-  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+// ── Appel API via fonction Netlify ──
+async function fetchFromAPI(keywords, location, typeContrat, experience) {
+  const params = new URLSearchParams();
+  if (keywords) params.append('keywords', keywords);
+  if (location) params.append('location', location);
+  if (typeContrat) params.append('typeContrat', typeContrat);
+  if (experience) params.append('experience', experience);
+
+  const res = await fetch(`/.netlify/functions/search-offres?${params}`);
+  if (!res.ok) throw new Error(`Erreur HTTP ${res.status}`);
+  return await res.json();
 }
 
-function setSort(s, el) {
-  currentSort = s;
-  document.querySelectorAll('.sort-pill').forEach(p => p.classList.remove('active'));
-  el.classList.add('active');
-  renderResults();
+// ── Normaliser une offre France Travail ──
+function normalizeOffre(offre) {
+  // Extraire les jours depuis la description si disponible
+  const desc = (offre.description || '').toLowerCase();
+  const detectedDays = [];
+  const dayMap = {
+    'lundi': 'Lundi', 'mardi': 'Mardi', 'mercredi': 'Mercredi',
+    'jeudi': 'Jeudi', 'vendredi': 'Vendredi', 'samedi': 'Samedi', 'dimanche': 'Dimanche'
+  };
+  Object.entries(dayMap).forEach(([key, val]) => {
+    if (desc.includes(key)) detectedDays.push(val);
+  });
+
+  // Salaire
+  let salary = null;
+  if (offre.salaire && offre.salaire.libelle) {
+    const match = offre.salaire.libelle.match(/[\d,\.]+/);
+    if (match) salary = parseFloat(match[0].replace(',', '.'));
+  }
+
+  return {
+    id: offre.id,
+    title: offre.intitule || 'Poste non précisé',
+    company: (offre.entreprise && offre.entreprise.nom) || 'Entreprise non précisée',
+    city: (offre.lieuTravail && offre.lieuTravail.libelle) || '',
+    salary: salary,
+    salaryLabel: (offre.salaire && offre.salaire.libelle) || null,
+    type: offre.typeContratLibelle || offre.typeContrat || '',
+    days: detectedDays,
+    desc: offre.description || 'Aucune description disponible.',
+    datePosted: offre.dateCreation ? new Date(offre.dateCreation) : new Date(),
+    urlPostuler: offre.origineOffre && offre.origineOffre.urlOrigine
+      ? offre.origineOffre.urlOrigine
+      : `https://candidat.francetravail.fr/offres/recherche/detail/${offre.id}`,
+    raw: offre
+  };
 }
 
+// ── Score de compatibilité ──
 function matchScore(a) {
-  if (selectedDays.size === 0) return 1;
+  if (selectedDays.size === 0 || a.days.length === 0) return 0.5;
   const matched = a.days.filter(d => selectedDays.has(d)).length;
   return matched / a.days.length;
 }
 
-function renderResults() {
-  const keyword = document.getElementById('keyword').value.toLowerCase().trim();
-  const sector = document.getElementById('f-sector').value;
-  const type = document.getElementById('f-type').value;
-  const recurrence = document.getElementById('f-recurrence').value;
+// ── Lancer la recherche ──
+async function doSearch() {
+  hasSearched = true;
+  const keywords = document.getElementById('keyword').value.trim();
+  const location = document.getElementById('location').value.trim();
+  const typeContrat = document.getElementById('f-type').value;
+  const experience = document.getElementById('f-experience').value;
+  const btn = document.getElementById('search-btn');
+
+  btn.disabled = true;
+  btn.textContent = 'Recherche…';
+  document.getElementById('results').innerHTML = `<div class="loading"><div class="spinner"></div>Connexion à France Travail…</div>`;
+  document.getElementById('results-meta').style.display = 'none';
+  document.getElementById('legend').style.display = 'none';
+  document.getElementById('api-banner').style.display = 'none';
+
+  try {
+    const data = await fetchFromAPI(keywords, location, typeContrat, experience);
+
+    if (data && data.resultats && data.resultats.length > 0) {
+      allAnnonces = data.resultats.map(normalizeOffre);
+      usingRealAPI = true;
+      showBanner('live', `✓ ${data.resultats.length} offres chargées depuis France Travail`);
+    } else if (data && data.resultats && data.resultats.length === 0) {
+      allAnnonces = [];
+      usingRealAPI = true;
+      showBanner('live', '✓ Connecté à France Travail — aucun résultat pour ces critères');
+    } else {
+      throw new Error('Réponse inattendue');
+    }
+  } catch (err) {
+    console.error('Erreur API:', err);
+    allAnnonces = getFakeAnnonces();
+    usingRealAPI = false;
+    showBanner('simulation', '⚠ Mode simulation — vérifiez vos variables d\'environnement Netlify');
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Rechercher';
+  applyFilters();
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function showBanner(type, message) {
+  const banner = document.getElementById('api-banner');
+  const dotClass = type === 'live' ? 'green' : type === 'error' ? 'red' : 'blue';
+  banner.className = `api-banner ${type}`;
+  banner.style.display = 'flex';
+  banner.innerHTML = `<div class="api-dot ${dotClass}"></div><span>${message}</span>`;
+}
+
+// ── Filtrer et afficher ──
+function applyFilters() {
   const strict = document.getElementById('strict').checked;
 
-  let results = FAKE_ANNONCES.filter(a => {
-    if (keyword && !a.title.toLowerCase().includes(keyword) && !a.company.toLowerCase().includes(keyword) && !a.city.toLowerCase().includes(keyword)) return false;
-    if (sector && a.sector !== sector) return false;
-    if (type && a.type !== type) return false;
-    if (recurrence && a.recurrence !== recurrence) return false;
-
+  let results = allAnnonces.filter(a => {
     if (selectedDays.size === 0) return true;
+    if (a.days.length === 0) return !strict; // si pas de jours détectés, afficher en mode non-strict
     const score = matchScore(a);
     if (strict) return score === 1;
     return score > 0;
   });
 
-  // Tri
-  if (currentSort === 'salary-desc') results.sort((a,b) => b.salary - a.salary);
-  else if (currentSort === 'match') results.sort((a,b) => matchScore(b) - matchScore(a));
-  else results.sort((a,b) => b.datePosted - a.datePosted);
+  if (currentSort === 'match') {
+    results.sort((a, b) => matchScore(b) - matchScore(a));
+  } else {
+    results.sort((a, b) => b.datePosted - a.datePosted);
+  }
 
-  // Méta
   const meta = document.getElementById('results-meta');
   const legend = document.getElementById('legend');
   meta.style.display = 'flex';
   legend.style.display = selectedDays.size > 0 ? 'flex' : 'none';
 
-  const countEl = document.getElementById('results-count');
-  countEl.innerHTML = `<strong>${results.length}</strong> annonce${results.length > 1 ? 's' : ''} trouvée${results.length > 1 ? 's' : ''}`;
+  document.getElementById('results-count').innerHTML =
+    `<strong>${results.length}</strong> annonce${results.length > 1 ? 's' : ''} trouvée${results.length > 1 ? 's' : ''}`;
 
   const el = document.getElementById('results');
   if (results.length === 0) {
@@ -633,62 +644,86 @@ function renderResults() {
 
   el.innerHTML = results.map(a => {
     const score = matchScore(a);
-    const isFull = score === 1 && selectedDays.size > 0;
+    const isFull = selectedDays.size > 0 && a.days.length > 0 && score === 1;
     const pct = Math.round(score * 100);
-    const badgeHtml = isFull ? '<span class="match-badge">✓ Compatible</span>' : (selectedDays.size > 0 && score > 0 ? `<span class="match-badge" style="background:var(--accent-light);color:var(--accent);">${pct}% compatible</span>` : '');
 
-    const dayTags = a.days.map(d => {
-      if (selectedDays.has(d)) return `<span class="tag tag-day-match">${d}</span>`;
-      if (selectedDays.size > 0) return `<span class="tag tag-day-other">${d}</span>`;
-      return `<span class="tag tag-day-partial">${d}</span>`;
-    }).join('');
+    let badgeHtml = '';
+    if (isFull) {
+      badgeHtml = '<span class="match-badge">✓ Compatible</span>';
+    } else if (selectedDays.size > 0 && a.days.length > 0 && score > 0) {
+      badgeHtml = `<span class="match-badge" style="background:var(--accent-light);color:var(--accent);">${pct}% compatible</span>`;
+    }
 
-    const recTag = `<span class="tag tag-recurrence">${a.recurrence === 'ponctuel' ? '⚡ Ponctuel' : '🔁 Récurrent'}</span>`;
+    const dayTags = a.days.length > 0
+      ? a.days.map(d => {
+          if (selectedDays.has(d)) return `<span class="tag tag-day-match">${d}</span>`;
+          return `<span class="tag tag-day-other">${d}</span>`;
+        }).join('')
+      : '';
+
+    const contractTag = a.type ? `<span class="tag tag-contract">${a.type}</span>` : '';
 
     const daysAgo = Math.round((Date.now() - a.datePosted) / 86400000);
     const dateStr = daysAgo === 0 ? "Aujourd'hui" : daysAgo === 1 ? "Hier" : `Il y a ${daysAgo}j`;
 
+    const salaryStr = a.salaryLabel
+      ? a.salaryLabel
+      : (a.salary ? `${a.salary.toFixed(2).replace('.', ',')} €/h` : 'Salaire non précisé');
+
     return `<div class="annonce-card${isFull ? ' full-match' : ''}" onclick="openModal('${a.id}')">
       ${badgeHtml}
-      <div class="annonce-top">
+      <div>
         <div class="annonce-title">${a.title}</div>
-        <div class="annonce-meta">${a.company} · ${a.city} · <span style="color:var(--ink3)">${dateStr}</span></div>
-        <div class="annonce-salary">${a.salary.toFixed(2).replace('.',',')} €/h · ${a.type}</div>
+        <div class="annonce-meta">${a.company}${a.city ? ' · ' + a.city : ''} · <span style="color:var(--ink3)">${dateStr}</span></div>
+        <div class="annonce-salary">${salaryStr}</div>
       </div>
-      <div class="tags">${dayTags}${recTag}</div>
+      <div class="tags">${dayTags}${contractTag}</div>
     </div>`;
   }).join('');
 }
 
+function setSort(s, el) {
+  currentSort = s;
+  document.querySelectorAll('.sort-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  if (hasSearched) applyFilters();
+}
+
+// ── Modal détail ──
 function openModal(id) {
-  const a = FAKE_ANNONCES.find(x => x.id === id);
+  const a = allAnnonces.find(x => x.id === id);
   if (!a) return;
-  const dayTags = a.days.map(d => {
-    const cls = selectedDays.has(d) ? 'tag-day-match' : 'tag-day-partial';
-    return `<span class="tag ${cls}">${d}</span>`;
-  }).join(' ');
+
+  const dayTags = a.days.length > 0
+    ? a.days.map(d => {
+        const cls = selectedDays.has(d) ? 'tag-day-match' : 'tag-day-partial';
+        return `<span class="tag ${cls}">${d}</span>`;
+      }).join(' ')
+    : '<span style="font-size:13px;color:var(--ink3)">Jours non précisés dans l\'annonce</span>';
+
+  const salaryStr = a.salaryLabel || (a.salary ? `${a.salary.toFixed(2).replace('.', ',')} €/h` : 'Non précisé');
 
   document.getElementById('modal-content').innerHTML = `
     <div class="modal-close">
-      <div style="font-size:12px;color:var(--ink3);">${a.type} · ${a.sector}</div>
+      <div style="font-size:12px;color:var(--ink3);">${a.type}</div>
       <button onclick="closeModal()">✕ Fermer</button>
     </div>
     <div class="modal-title">${a.title}</div>
-    <div class="modal-company">${a.company} · ${a.city}</div>
+    <div class="modal-company">${a.company}${a.city ? ' · ' + a.city : ''}</div>
     <div class="modal-section">
-      <span class="modal-section-label">Jours demandés</span>
-      <div class="tags">${dayTags} <span class="tag tag-recurrence">${a.recurrence === 'ponctuel' ? '⚡ Ponctuel' : '🔁 Récurrent'}</span></div>
+      <span class="modal-section-label">Jours mentionnés</span>
+      <div class="tags">${dayTags}</div>
     </div>
     <div class="modal-section">
       <span class="modal-section-label">Rémunération</span>
-      <div style="font-size:18px;font-weight:500;">${a.salary.toFixed(2).replace('.',',')} €/h</div>
+      <div style="font-size:18px;font-weight:500;">${salaryStr}</div>
     </div>
     <div class="modal-section">
       <span class="modal-section-label">Description du poste</span>
-      <div class="modal-desc">${a.desc}</div>
+      <div class="modal-desc">${a.desc.replace(/\n/g, '<br>')}</div>
     </div>
-    <button class="apply-btn">Postuler à cette offre →</button>
-    <p style="font-size:11px;color:var(--ink3);text-align:center;margin-top:8px;">Via France Travail — vous serez redirigé</p>
+    <button class="apply-btn" onclick="window.open('${a.urlPostuler}','_blank')">Postuler à cette offre →</button>
+    <p style="font-size:11px;color:var(--ink3);text-align:center;margin-top:8px;">Via France Travail</p>
   `;
   document.getElementById('modal').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -699,26 +734,15 @@ function closeModal() {
   document.body.style.overflow = '';
 }
 
-function showApiInfo() {
-  document.getElementById('modal-content').innerHTML = `
-    <div class="modal-close">
-      <div style="font-size:13px;font-weight:500;">Connexion API France Travail</div>
-      <button onclick="closeModal()">✕ Fermer</button>
-    </div>
-    <div class="modal-section">
-      <span class="modal-section-label">Étapes pour activer les vraies annonces</span>
-      <ol style="font-size:14px;color:var(--ink2);line-height:1.9;padding-left:1.25rem;">
-        <li>Créez un compte sur <strong>francetravail.io</strong></li>
-        <li>Créez une application et obtenez vos clés <strong>client_id</strong> et <strong>client_secret</strong></li>
-        <li>Activez le scope <strong>o2dsoffre</strong> dans votre application</li>
-        <li>Remplacez la fonction <code style="font-size:12px;background:var(--bg2);padding:2px 6px;border-radius:4px;">fetchAnnonces()</code> dans le code par l'appel OAuth2 + endpoint <code style="font-size:12px;background:var(--bg2);padding:2px 6px;border-radius:4px;">/offres/search</code></li>
-      </ol>
-      <p style="font-size:13px;color:var(--ink3);margin-top:1rem;">Le filtre par jour n'existe pas nativement dans l'API — JourDispo applique ce filtre côté client sur les résultats reçus, ce qui est la valeur ajoutée du service.</p>
-    </div>
-    <button class="apply-btn" onclick="window.open('https://francetravail.io','_blank')">Aller sur francetravail.io →</button>
-  `;
-  document.getElementById('modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
+// ── Données de simulation (fallback) ──
+function getFakeAnnonces() {
+  return [
+    { id:'sim1', title:'Agent de quai', company:'TransLog Express', city:'Paris (75)', salary:12.50, salaryLabel:null, type:'Intérim', days:['Lundi','Mardi','Mercredi'], desc:'Chargement et déchargement de camions. Manutention de colis.', datePosted: new Date(Date.now()-86400000*1), urlPostuler:'https://candidat.francetravail.fr' },
+    { id:'sim2', title:'Serveur / Serveuse', company:'Brasserie Le Dôme', city:'Paris (75)', salary:11.88, salaryLabel:null, type:'Extra', days:['Jeudi','Vendredi','Samedi'], desc:'Service en salle pour une brasserie parisienne.', datePosted: new Date(Date.now()-86400000*2), urlPostuler:'https://candidat.francetravail.fr' },
+    { id:'sim3', title:'Hôte / Hôtesse de caisse', company:'Supermarché Étoile', city:'Paris (75)', salary:11.88, salaryLabel:null, type:'CDD', days:['Mercredi','Samedi','Dimanche'], desc:'Encaissement clients, gestion des retours.', datePosted: new Date(Date.now()-86400000*3), urlPostuler:'https://candidat.francetravail.fr' },
+    { id:'sim4', title:'Livreur / Livreuse à vélo', company:'QuickDrop', city:'Paris (75)', salary:12.00, salaryLabel:null, type:'Extra', days:['Samedi','Dimanche'], desc:'Livraisons de colis légers à vélo électrique. Secteur centre-ville.', datePosted: new Date(Date.now()-86400000*0), urlPostuler:'https://candidat.francetravail.fr' },
+    { id:'sim5', title:'Opérateur de production', company:'Usine Métal+', city:'Paris (75)', salary:13.20, salaryLabel:null, type:'Intérim', days:['Lundi','Mercredi','Vendredi'], desc:'Ligne de production. Travail posté matin/après-midi.', datePosted: new Date(Date.now()-86400000*5), urlPostuler:'https://candidat.francetravail.fr' },
+  ];
 }
 
 // Init
